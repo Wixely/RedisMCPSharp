@@ -16,3 +16,4 @@ jobs:
     uses: Wixely/DnaX/.github/workflows/mcpsharp-server.yml@main
     with:
       project_name: RedisMCPSharp
+      net11_check: true
