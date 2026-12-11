@@ -6,20 +6,11 @@
     <AssemblyName>RedisMCPSharp</AssemblyName>
     <ApplicationIcon>wmcp.ico</ApplicationIcon>
     <!--
-      Analyzed, not Trimmed: the trim analyzers run and any regression is a build error, but
-      this server still ships untrimmed until its ~86 anonymous-type serialization sites move
-      to McpJson. Flipping to Trimmed before then would produce a server whose tools silently
-      return {}.
-    -->
-    <!--
-      McpFabTrimPolicy is deliberately NOT set here. Directory.Build.props is imported before this
-      file, so a value set here cannot reach the tiers keyed on it - but DnaX.MCPFab.Build.targets
-      is imported late enough to see it, and fails with MCPFAB004 when the two disagree. Setting it
-      to Trimmed here broke the Docker build, which runs dotnet publish inside the image with no
-      global property to match.
-
-      The release pipeline's trim_policy input is the authority; it passes -p:McpFabTrimPolicy.
-      To build a tier locally, pass the same flag: dotnet build -p:McpFabTrimPolicy=Trimmed.
+      McpFabTrimPolicy is deliberately NOT set here: it is declared in Directory.Build.props
+      (Trimmed). This file is imported after that one, so a value set here cannot reach the tiers
+      keyed on it - but DnaX.MCPFab.Build.targets is imported late enough to see it, and fails with
+      MCPFAB004 when the two disagree. Setting it here once broke the Docker build, which runs its
+      own dotnet publish inside the image.
     -->
   </PropertyGroup>
 
